@@ -15,12 +15,14 @@ endif()
 
 qt_add_executable(appMankalaLAN
     main.cpp
+    playerdiscovery.cpp
 )
 
 qt_add_qml_module(appMankalaLAN
     URI MankalaLAN
     QML_FILES
         Main.qml
+        SOURCES playerdiscovery.h playerdiscovery.cpp
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.

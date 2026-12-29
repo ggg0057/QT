@@ -9,6 +9,29 @@ ApplicationWindow {
     visible: true
     color:"yellow"
     title: qsTr("Mankala LAN Play")
+    // signals:
+    //     void playerFound(QString name);
+    //     void searchFinished();
+    Connections{
+    target: discovery
+
+    function onPlayerFound(name){
+        roomModel.append({
+            playerName: name
+        })
+        }
+    function onSearchFinished() {
+        if (searchTimer.running) {
+            searchTimer.stop()
+
+            statusText.text =
+                "Found " + roomModel.count + " players"
+        }
+    }
+    }
+
+
+
     Timer {
         id: searchTimer
         interval: 500
@@ -20,26 +43,6 @@ ApplicationWindow {
         onTriggered: {
             dots = dots % 3 + 1
             statusText.text = "Searching" + ".".repeat(dots)
-        }
-    }
-    Timer {
-        id: discoveryTimer
-
-        interval: 1000
-        repeat: true
-        running: false
-
-        onTriggered: {
-            if (roomModel.count < 5) {
-                roomModel.append({
-                    playerName: "Player" + (roomModel.count + 1)
-                })
-            }
-            if (roomModel.count == 5) {
-                discoveryTimer.stop()
-                searchTimer.stop()
-                statusText.text = "Found " + roomModel.count + " players"
-            }
         }
     }
     ListModel{
@@ -91,24 +94,24 @@ ApplicationWindow {
             Button {
                 width: 190
                 height: 45
-                text: searchTimer.running ? "Cancel" : "Search player"
+
+                text: searchTimer.running
+                      ? "Cancel"
+                      : "Search player"
 
                 onClicked: {
                     if (searchTimer.running) {
-                        // 取消搜索
                         searchTimer.stop()
-                        discoveryTimer.stop()
-
+                        discovery.stopSearch()
                         statusText.text = "wait"
                     } else {
-                        // 开始搜索
                         roomModel.clear()
 
                         searchTimer.dots = 0
                         statusText.text = "Searching"
 
                         searchTimer.start()
-                        discoveryTimer.start()
+                        discovery.startSearch()
                     }
                 }
             }
@@ -145,7 +148,7 @@ ApplicationWindow {
                     text:"join"
                     onClicked: {
                         searchTimer.stop()
-                        discoveryTimer.stop()
+                        discovery.stopSearch()
 
                         statusText.text = "play game with " + playerName
                     }
