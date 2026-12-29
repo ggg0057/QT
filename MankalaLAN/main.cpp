@@ -8,6 +8,8 @@
 #include <QQmlApplicationEngine>
 #include <QTimer>
 #include <QDebug>
+#include <QSet>
+#include <QUuid>
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
@@ -28,6 +30,11 @@ int main(int argc, char *argv[])
     QUdpSocket receiver;
     constexpr quint16 discoveryPort = 45454;//port
     QUdpSocket sender;
+    QSet<QString> discoveredPlayers;
+    QString myId = QUuid::createUuid()
+                       .toString(QUuid::WithoutBraces);
+
+    qDebug() << "My ID:" << myId;
     if (!receiver.bind( QHostAddress::AnyIPv4,discoveryPort, QUdpSocket::ShareAddress |
                 QUdpSocket::ReuseAddressHint)) {
 
@@ -35,23 +42,40 @@ int main(int argc, char *argv[])
         return 1;
     }
 
-    QObject::connect(&receiver,&QUdpSocket::readyRead,&app,[&receiver](){
-        while(receiver.hasPendingDatagrams()){
-            QNetworkDatagram packet=receiver.receiveDatagram();
-            QByteArray data = packet.data();
+    QObject::connect(
+        &receiver,
+        &QUdpSocket::readyRead,
+        &app,
+        [&receiver, myId, &discoveredPlayers]() {
 
-            if (data.startsWith("MANKALA_DISCOVERY:")) {
-                // 处理玩家信息
-                qDebug() << "Received:" << packet.data();
-                qDebug()<<"Sender IP:" <<packet.senderAddress().toString();
-                qDebug()<<"Sender Port" <<packet.senderPort();
+            while (receiver.hasPendingDatagrams()) {
 
-            }else{
-                    qDebug() << "please add MANKALA_DISCOVERY:";
+                QNetworkDatagram packet =
+                    receiver.receiveDatagram();
 
+                QByteArray data = packet.data();
+                if (!data.startsWith("MANKALA_DISCOVERY:"))
+                    continue;
+                QList<QByteArray> parts = data.split(':');
+
+                if (parts.size() != 3)
+                    continue;
+
+                QString senderId = QString::fromUtf8(parts[1]);
+                QString playerName = QString::fromUtf8(parts[2]);
+                if (senderId == myId) {
+                    qDebug() << "Ignore myself";
+                    continue;
+                }
+                if (discoveredPlayers.contains(senderId))
+                    continue;
+                discoveredPlayers.insert(senderId);
+
+                qDebug() << "Found player:" << playerName;
+                qDebug() << "IP:" << packet.senderAddress().toString();
             }
         }
-    });
+        );;
     // int _i=0;
     // while(++_i<6){
     //    // _sleep(1000);
@@ -71,9 +95,10 @@ int main(int argc, char *argv[])
         &sendTimer,
         &QTimer::timeout,
         &app,
-        [&sender, &receiver, &sendTimer, &count]() {
+        [&sender, &sendTimer, &count,myId]() {
             count++;
-            QByteArray message = "MANKALA_DISCOVERY:Taoyu";
+            QByteArray message =
+                "MANKALA_DISCOVERY:" + myId.toUtf8() + ":Taoyu";
             qint64 n = sender.writeDatagram(
                 message,
                 QHostAddress::Broadcast,

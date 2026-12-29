@@ -108,7 +108,7 @@ ApplicationWindow {
                         statusText.text = "Searching"
 
                         searchTimer.start()
-                        discovery.startSearch()
+                     discovery.startSearch(playerName.text)
                     }
                 }
             }
