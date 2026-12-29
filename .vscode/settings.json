@@ -1,0 +1,21 @@
+{
+  "cmake.cmakePath": "D:/MankalaDev/msys64/ucrt64/bin/cmake.exe",
+  "cmake.useCMakePresets": "always",
+  "cmake.configureOnOpen": true,
+  "cmake.environment": {
+    "PATH": "D:/MankalaDev/msys64/ucrt64/bin;D:/MankalaDev/msys64/ucrt64/share/qt6/bin;${env:Path}",
+    "QT_PLUGIN_PATH": "D:/MankalaDev/msys64/ucrt64/share/qt6/plugins",
+    "QML_IMPORT_PATH": "D:/MankalaDev/msys64/ucrt64/share/qt6/qml",
+    "XDG_DATA_DIRS": "D:/MankalaDev/msys64/ucrt64/share"
+  },
+  "C_Cpp.default.compilerPath": "D:/MankalaDev/msys64/ucrt64/bin/g++.exe",
+  "C_Cpp.default.compileCommands": "${workspaceFolder}/build/ucrt64/compile_commands.json",
+  "C_Cpp.default.cppStandard": "c++17",
+  "terminal.integrated.env.windows": {
+    "PATH": "D:/MankalaDev/msys64/ucrt64/bin;D:/MankalaDev/msys64/ucrt64/share/qt6/bin;${env:Path}",
+    "QT_PLUGIN_PATH": "D:/MankalaDev/msys64/ucrt64/share/qt6/plugins",
+    "QML_IMPORT_PATH": "D:/MankalaDev/msys64/ucrt64/share/qt6/qml",
+    "XDG_DATA_DIRS": "D:/MankalaDev/msys64/ucrt64/share"
+  },
+  "files.encoding": "utf8"
+}
