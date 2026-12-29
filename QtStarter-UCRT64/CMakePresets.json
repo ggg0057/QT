@@ -1,0 +1,32 @@
+{
+  "version": 4,
+  "configurePresets": [
+    {
+      "name": "ucrt64",
+      "displayName": "Qt 6 - MSYS2 UCRT64 (Debug)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/ucrt64",
+      "environment": {
+        "QT_UCRT": "D:/MankalaDev/msys64/ucrt64",
+        "PATH": "$env{QT_UCRT}/bin;$env{QT_UCRT}/share/qt6/bin;$penv{PATH}",
+        "QT_PLUGIN_PATH": "$env{QT_UCRT}/share/qt6/plugins",
+        "QML_IMPORT_PATH": "$env{QT_UCRT}/share/qt6/qml",
+        "XDG_DATA_DIRS": "$env{QT_UCRT}/share"
+      },
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "$env{QT_UCRT}/bin/g++.exe",
+        "CMAKE_MAKE_PROGRAM": "$env{QT_UCRT}/bin/ninja.exe",
+        "CMAKE_PREFIX_PATH": "$env{QT_UCRT}",
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": true
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "ucrt64",
+      "configurePreset": "ucrt64",
+      "jobs": 4
+    }
+  ]
+}

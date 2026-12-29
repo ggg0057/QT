@@ -1,0 +1,42 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Qt App (UCRT64)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/ucrt64/app.exe",
+      "cwd": "${workspaceFolder}",
+      "args": [],
+      "stopAtEntry": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "D:/MankalaDev/msys64/ucrt64/bin/gdb.exe",
+      "environment": [
+        {
+          "name": "PATH",
+          "value": "D:/MankalaDev/msys64/ucrt64/bin;D:/MankalaDev/msys64/ucrt64/share/qt6/bin;${env:Path}"
+        },
+        {
+          "name": "QT_PLUGIN_PATH",
+          "value": "D:/MankalaDev/msys64/ucrt64/share/qt6/plugins"
+        },
+        {
+          "name": "QML_IMPORT_PATH",
+          "value": "D:/MankalaDev/msys64/ucrt64/share/qt6/qml"
+        },
+        {
+          "name": "XDG_DATA_DIRS",
+          "value": "D:/MankalaDev/msys64/ucrt64/share"
+        }
+      ],
+      "externalConsole": false,
+      "preLaunchTask": "Qt: Build",
+      "setupCommands": [
+        {
+          "text": "-enable-pretty-printing",
+          "ignoreFailures": true
+        }
+      ]
+    }
+  ]
+}
