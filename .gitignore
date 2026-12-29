@@ -1,4 +1,9 @@
 /build/
+/out/build/
+/.vs/
 /CMakeUserPresets.json
 /.cache/
 *.user
+
+/QtStarter-UCRT64/.vs/
+/QtStarter-UCRT64/out/build/

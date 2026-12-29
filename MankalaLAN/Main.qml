@@ -29,9 +29,6 @@ ApplicationWindow {
         }
     }
     }
-
-
-
     Timer {
         id: searchTimer
         interval: 500

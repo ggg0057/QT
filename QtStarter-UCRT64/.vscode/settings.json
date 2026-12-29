@@ -17,5 +17,10 @@
     "QML_IMPORT_PATH": "D:/MankalaDev/msys64/ucrt64/share/qt6/qml",
     "XDG_DATA_DIRS": "D:/MankalaDev/msys64/ucrt64/share"
   },
+  "files.exclude": {
+    ".vs": true,
+    "build": true,
+    "out/build": true
+  },
   "files.encoding": "utf8"
 }
